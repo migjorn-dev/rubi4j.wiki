@@ -43,3 +43,10 @@ I decided to number the stickers the following way:
 Threfore an unscrambled Minicube can be noted as the following string in Python:
 
  000011112222333344445555
+
+## time needed
+Inside the project is a routine which creates a bulk file. The bulk contains lines in the form of
+
+ 010113132222353544445050,U,010113222520335514344450
+
+It has 11.022.480 lines and is around 550 MB of size. I used a core i7 to do the traversal. The code needed 3-4 seconds to process 100.000 cubes so the complete traversal was finished under three minutes of time which is fast enough for me.
