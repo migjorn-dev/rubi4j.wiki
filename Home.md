@@ -50,3 +50,26 @@ Inside the project is a routine which creates a bulk file. The bulk contains lin
  010113132222353544445050,U,010113222520335514344450
 
 It has 11.022.480 lines and is around 550 MB of size. I used a core i7 to do the traversal. The code needed 3-4 seconds to process 100.000 cubes so the complete traversal was finished under three minutes of time which is fast enough for me.
+
+## neo4j sizing
+If you login to your docker container with
+
+  # docker exec -it rubi4j-neo4j /bin/bash
+
+you can check the totally consumed diskspace by using
+
+  # ./bin/neo4j-admin memrec | grep -i total
+     Total size of lucene indexes in all databases: 0k
+     Total size of data and native indexes in all databases: 272000k
+
+I loaded 300.000 permutations and 300.000 relations and ran the above command between loads and came to the following estimation
+
+     300.000 permutations = 2000k
+     300.000 relations    =    1k
+
+After loading 3.674.160 permutations and around 11 million relations the used space is 760 MB which is not much.
+But be careful - you need to split your bulk load files into smaller pieces of below 500.000 lines to avoid trouble during upload.
+
+## Time Bulk Load
+Creation of bulk files is around 3 minutes and the upload is around 11 minutes - fine with me.
+
